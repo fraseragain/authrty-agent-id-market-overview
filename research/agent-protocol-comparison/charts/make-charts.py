@@ -363,15 +363,15 @@ def coverage():
     tc = {'yes': '#ffffff', 'partial': INK, 'no': MUTED}
     svg = [f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}">']
     lx = 0
-    for k, lab in (('yes', 'defined in the spec'), ('partial', 'generic hook only'), ('no', 'not covered')):
+    for k, lab in (('yes', 'Defined in the spec'), ('partial', 'Nameable, but not defined'), ('no', 'Not covered')):
         svg.append(f'<rect x="{lx}" y="4" width="22" height="16" rx="3" fill="{fill[k]}" stroke="rgba(11,11,11,.10)"/>'
                    f'<text x="{lx+30}" y="17" font-size="13.5" fill="{INK}">{lab}</text>')
-        lx += 200
+        lx += 250
     for i, (c, a, b) in enumerate(CLASSES):
         x = LW + CW * i + CW / 2
         svg.append(f'<text x="{x}" y="{TOP-24}" font-size="13" font-weight="600" fill="{INK}" text-anchor="middle">{a}</text>'
                    f'<text x="{x}" y="{TOP-9}" font-size="13" font-weight="600" fill="{INK}" text-anchor="middle">{b}</text>')
-    word = {'yes': 'defined', 'partial': 'hook', 'no': '—'}
+    word = {'yes': 'defined', 'partial': 'nameable', 'no': '—'}
     for j, p in enumerate(order):
         y = TOP + RH * j
         svg.append(f'<text x="6" y="{y+RH/2+5}" font-size="14.5" fill="{INK}">{html.escape(NAMES[p])}</text>')
@@ -387,8 +387,9 @@ def coverage():
         n = sum(GP[p]['classes'][c] == 'yes' for p in ORDER)
         svg.append(f'<text x="{LW+CW*i+CW/2}" y="{y+RH/2+5}" font-size="14.5" font-weight="650" fill="{INK}" text-anchor="middle">{n} of {len(ORDER)}</text>')
     svg.append('</svg>')
-    sub = ('Which kinds of action each protocol\'s grant and evidence can express. "Defined" means the spec names the scope, operation or constraint for it; '
-           '"hook" means only a free-form scope, tool name or custom type exists, with no agreed meaning.')
+    sub = ('Which kinds of action each protocol\'s grants and records can express, across six common kinds (not an exhaustive list). '
+           '"Defined": the spec says what the scope, operation or constraint means. "Nameable": the action can be labelled, with a scope string '
+           'such as email:send or a tool name, but it means whatever the issuer says, so the other side can\'t check it.')
     return page('What can an agent be authorised to do?', sub, ''.join(svg), W + 100, H + 150, SRC2)
 
 
