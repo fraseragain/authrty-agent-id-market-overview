@@ -1,5 +1,5 @@
 {
- "_about": "16-criterion bucket rubric scores; chain_scores = 10-link chain rubric for purchases; general_protocols = same chain under the general-actions rubric, plus action classes; stacks = per stack, purchase and general rows on the documented-today basis, with if_joined upper bounds and an as_deployed row where checked. All after independent review, 25 Nov 2026. Rule H (payment-only earns nothing) confined to L4-L8, as the general-actions rubric states; the reviewer's extension of H to L1, L2, L3, L9 and L10 (seven cells) reverted. x402 + ERC-8004 general L10 0->1 (review-common flag: missed when H was confined to L4-L8).",
+ "_about": "16-criterion bucket rubric scores; chain_scores = 10-link chain rubric for purchases; general_protocols = same chain under the general-actions rubric, plus action classes; stacks = per stack, purchase and general rows on the documented-today basis, with if_joined upper bounds and an as_deployed row where checked. All after independent review, 25 Nov 2026. Rule H (payment-only earns nothing) confined to L4-L8, as the general-actions rubric states; the reviewer's extension of H to L1, L2, L3, L9 and L10 (seven cells) reverted. x402 + ERC-8004 general L10 0->1 (review-common flag: missed when H was confined to L4-L8). WAG (draft-carleton-workload-authz-grant-02) added 9 Dec 2026: one independent scorer plus review, see scores-wag.md.",
  "rubric_scores": {
   "PAP": {
    "I1": 1.0,
@@ -252,6 +252,24 @@
    "C2": 1.0,
    "C3": 0.0,
    "C4": 1.0
+  },
+  "WAG": {
+   "I1": 0.5,
+   "I2": 1.0,
+   "I3": 0.0,
+   "I4": 0.0,
+   "A1": 0.5,
+   "A2": 0.5,
+   "A3": 0.5,
+   "A4": 0.0,
+   "Z1": 1.0,
+   "Z2": 1.0,
+   "Z3": 0.5,
+   "Z4": 1.0,
+   "C1": 0.0,
+   "C2": 0.0,
+   "C3": 0.0,
+   "C4": 0.0
   }
  },
  "adjustments": [
@@ -490,6 +508,21 @@
    "I1p": 0.5,
    "I2p": 0.5,
    "A2p": 0.5
+  },
+  "WAG": {
+   "L1": 1,
+   "L2": 1,
+   "L3": 0,
+   "L4": 1,
+   "L5": 1,
+   "L6": 1,
+   "L7": 0,
+   "L8": 0,
+   "L9": 1,
+   "L10": 0,
+   "I1p": 0.5,
+   "I2p": 0.5,
+   "A2p": 0
   }
  },
  "general_protocols": {
@@ -771,6 +804,26 @@
     "D": "partial",
     "E": "yes",
     "F": "yes"
+   }
+  },
+  "WAG": {
+   "L1": 1,
+   "L2": 1,
+   "L3": 0,
+   "L4": 1,
+   "L5": 1,
+   "L6": 1,
+   "L7": 0,
+   "L8": 0,
+   "L9": 1,
+   "L10": 0,
+   "classes": {
+    "A": "partial",
+    "B": "partial",
+    "C": "partial",
+    "D": "partial",
+    "E": "partial",
+    "F": "no"
    }
   }
  },

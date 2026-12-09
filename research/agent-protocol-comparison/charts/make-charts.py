@@ -14,9 +14,9 @@ FONT = 'system-ui,-apple-system,"Segoe UI",sans-serif'
 
 NAMES = {'ACP': 'ACP (OpenAI, Stripe)', 'UCP': 'UCP', 'AP2': 'AP2', 'VI': 'Verifiable Intent',
          'TAP': 'Visa TAP', 'x402': 'x402', 'MPP': 'MPP', 'PAP': 'PAP (Poppy) 1.0', 'MCP': 'MCP',
-         'A2A': 'A2A', 'WebBotAuth': 'Web Bot Auth', 'ERC8004': 'ERC-8004', 'x401': 'x401', 'KYA-OS': 'KYA-OS'}
-ORDER = ['ACP', 'UCP', 'AP2', 'VI', 'TAP', 'x402', 'MPP', 'PAP', 'MCP', 'A2A', 'WebBotAuth', 'ERC8004', 'x401', 'KYA-OS']
-SOURCE = 'Source: Authrty analysis of primary specifications, 25 Nov 2026. Rubric, citations and data in research/agent-protocol-comparison/.'
+         'A2A': 'A2A', 'WebBotAuth': 'Web Bot Auth', 'ERC8004': 'ERC-8004', 'x401': 'x401', 'KYA-OS': 'KYA-OS', 'WAG': 'WAG (draft)'}
+ORDER = ['ACP', 'UCP', 'AP2', 'VI', 'TAP', 'x402', 'MPP', 'PAP', 'MCP', 'A2A', 'WebBotAuth', 'ERC8004', 'x401', 'KYA-OS', 'WAG']
+SOURCE = 'Source: Authrty analysis of primary specifications, 25 Nov 2026 (WAG added 9 Dec 2026). Rubric, citations and data in research/agent-protocol-comparison/.'
 
 
 def page(title, sub, body, w, h, src=SOURCE):
@@ -232,8 +232,8 @@ def human(v):
             return ('%.1f' % (v / div)).rstrip('0').rstrip('.') + suf
     return str(int(v))
 AP = {NAMES[k]: {'stars': TR[k]['stars'], 'dl': sum(TR[k]['downloads'].values())} for k in ORDER}
-ASRC = ('Link scores: Authrty analysis of primary specifications, 25 Nov 2026, with independent review. '
-        'Adoption: GitHub stars on each protocol\'s main repository, 25 Nov 2026 (MPP: the mppx SDK; Web Bot Auth: Cloudflare\'s implementation). '
+ASRC = ('Link scores: Authrty analysis of primary specifications, 25 Nov 2026 (WAG added 9 Dec 2026), with independent review. '
+        'Adoption: GitHub stars on each protocol\'s main repository, 25 Nov 2026 (MPP: the mppx SDK; Web Bot Auth: Cloudflare\'s implementation; WAG: the draft repository, 9 Dec 2026). '
         'Downloads of packages published by each protocol\'s maintainers on npm, PyPI and crates.io, 19 Oct to 15 Nov 2026; third-party packages excluded. '
         'Downloads include CI and dependency installs, not just users. Package list and notes in research/agent-protocol-comparison/adoption.json.')
 MODE = 'log'  # adoption bars: one log scale, 1 to 1 billion, shared by stars and downloads
@@ -242,7 +242,7 @@ ALEG = ('<br><b>Orange bars show adoption</b>: GitHub stars and recent downloads
         ' <b>Orange bars show adoption</b>: GitHub stars and recent downloads, each as a linear share of the largest value in its column (A2A for stars, MCP for downloads).')
 GP, ST = G['general_protocols'], G['stacks']
 L = ['L%d' % i for i in range(1, 11)]
-SRC2 = 'Source: Authrty analysis of primary specifications, 25 Nov 2026, with independent review. Rubrics, per-link citations and data in research/agent-protocol-comparison/.'
+SRC2 = 'Source: Authrty analysis of primary specifications, 25 Nov 2026 (WAG added 9 Dec 2026), with independent review. Rubrics, per-link citations and data in research/agent-protocol-comparison/.'
 STACKS = ["PAP + Web Bot Auth", "KYA-OS + MCP", "x402 + ERC-8004",
           "Visa TAP + Web Bot Auth", "ACP + Stripe payment tokens", "Web Bot Auth + PAP + KYA-OS",
           "Web Bot Auth + PAP + AP2", "Web Bot Auth + PAP + KYA-OS + AP2",
