@@ -1,6 +1,6 @@
 # Agent protocols: coverage, chain of accountability and compatibility
 
-This note scores 14 agent identity, transport, mandate and payment protocols from our [capability map](../../PROTOCOLS.md). Every score comes from a published rubric applied to the protocol's own specification text, with a citation. The aim is to test what the specifications actually provide, not to add another opinion.
+This note scores 15 agent identity, transport, mandate and payment protocols from our [capability map](../../PROTOCOLS.md). Every score comes from a published rubric applied to the protocol's own specification text, with a citation. The aim is to test what the specifications actually provide, not to add another opinion.
 
 The note has four parts, plus a compatibility study:
 - **[Part 1](#part-1-the-four-headings)** scores each protocol on four headings: Identity, Authentication, Authorisation and Accountability.
@@ -15,6 +15,8 @@ The note has four parts, plus a compatibility study:
 - The links nobody covers fully are the ones that make someone answerable: an identifiable, verified principal and operator, accountable key binding, durable evidence, liability allocation and a trust anchor.
 - Beyond payments the picture is weaker still. Only KYA-OS keeps a chain with no missing link. No protocol defines a grant for communicating on someone's behalf, and only consent records cover legally significant acts.
 - The most common real stacks are x402 + MCP and MCP + A2A, and neither completes the chain. Nothing ties the paying wallet, or the next agent, back to the original caller. PAP with Web Bot Auth is emerging, but as deployed it runs as UCP over MCP, with PAP 0.4 files and no visible PAP sessions or signatures.
+
+**Added 9 Dec 2026: WAG.** The Workload Authorization Grant (`draft-carleton-workload-authz-grant-02`, an individual IETF draft from Anthropic, OpenAI, Okta, Defakto and Ping authors) was scored after the other 14, by one independent scorer and a separate reviewer, on all three rubrics. The record is in [scores-wag.md](scores-wag.md). WAG gives each agent its own platform-signed identity and short-lived token, but it does not complete the chain: it scores 6 out of 20 on both chain rubrics, the same as MCP, with no action record, no accountable key binding and no redress. It says which agent is calling, not whose authority it carries, because access on behalf of a user is out of scope. MCP's experimental Workload Identity Federation extension, which builds on WAG, changes none of MCP's scores. Averages, counts and findings in the text below cover the original 14 unless they say otherwise; the tables and charts include WAG.
 
 # Part 1: the four headings
 
@@ -63,6 +65,7 @@ Scores are out of 4, on the original criteria. The amended criteria below change
 | MCP | 1.5 | 2.5 | 3.5 | 0 |
 | A2A | 1.5 | 2.5 | 2.5 | 0.5 |
 | Web Bot Auth | 1 | 3 | 0 | 1 |
+| WAG (draft, added 9 Dec) | 1.5 | 1.5 | 3.5 | 0 |
 | ERC-8004 | 0.5 | 2.5 | 0 | 2.5 |
 | x401 | 2.5 | 2.5 | 1.5 | 1.5 |
 | KYA-OS | 3 | 4 | 4 | 3 |
@@ -109,6 +112,7 @@ Three criteria were then tightened, and all 14 protocols re-scored on them:
 | MCP | 1.5 · 1.5 | 2.5 · 2 |
 | A2A | 1.5 · 1 | 2.5 · 1.5 |
 | Web Bot Auth | 1 · 0.5 | 3 · 2 |
+| WAG (draft, added 9 Dec) | 1.5 · 1 | 1.5 · 1 |
 | ERC-8004 | 0.5 · 0.5 | 2.5 · 2 |
 | x401 | 2.5 · 2.5 | 2.5 · 2 |
 | KYA-OS | 3 · 2 | 4 · 3.5 |
@@ -184,6 +188,7 @@ After review. 2 = met, 1 = partial, 0 = absent.
 | MCP | 1 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 6 |
 | ACP | 1 | 0 | 0 | 1 | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 6 |
 | x401 | 1 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 6 |
+| WAG (draft, added 9 Dec) | 1 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 6 |
 | A2A | 0 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 5 |
 | ERC-8004 | 0 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 1 | 1 | 0 | 5 |
 | Web Bot Auth | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
@@ -292,6 +297,7 @@ The full record is in [general-scores-group-a.md](general-scores-group-a.md), [g
 | x401 | 1 | 1 | 0 | 1 | 1 | 1 | 0 | 1 | 1 | 0 | 0 | 7 |
 | A2A | 0 | 1 | 0 | 1 | 1 | 1 | 0 | 1 | 1 | 0 | 0 | 6 |
 | Visa TAP | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 1 | 0 | 6 |
+| WAG (draft, added 9 Dec) | 1 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 6 |
 | x402 | 0 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 1 | 1 | 0 | 5 |
 | ERC-8004 | 0 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 1 | 1 | 0 | 5 |
 | MPP | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 4 |
@@ -310,6 +316,7 @@ The full record is in [general-scores-group-a.md](general-scores-group-a.md), [g
 | Verifiable Intent | hook | hook | hook | hook | defined | — |
 | ERC-8004 | hook | hook | hook | hook | hook | — |
 | MCP | hook | hook | hook | hook | hook | — |
+| WAG (draft, added 9 Dec) | hook | hook | hook | hook | hook | — |
 | ACP | — | — | — | defined | defined | — |
 | x401 | hook | hook | hook | hook | — | — |
 | Visa TAP | hook | — | — | — | defined | — |

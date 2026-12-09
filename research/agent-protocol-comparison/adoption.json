@@ -110,6 +110,12 @@
    "stars": 242,
    "downloads": {},
    "note": "Contracts only, not published as a package; agent0-sdk and @qntx/erc8004 are third-party"
+  },
+  "WAG": {
+   "repo": "pcarleton/draft-carleton-workload-authz-grant",
+   "stars": 15,
+   "downloads": {},
+   "note": "Draft repository; stars collected 9 Dec 2026. No official package found on npm."
   }
  }
 }
