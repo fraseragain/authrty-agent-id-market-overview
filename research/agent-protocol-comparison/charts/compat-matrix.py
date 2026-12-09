@@ -25,8 +25,8 @@ FONT_LINK = '<link rel="preconnect" href="https://fonts.googleapis.com"><link hr
 
 NAMES = {'ACP': 'ACP (OpenAI, Stripe)', 'UCP': 'UCP', 'AP2': 'AP2', 'VI': 'Verifiable Intent',
          'TAP': 'Visa TAP', 'x402': 'x402', 'MPP': 'MPP', 'PAP': 'PAP (Poppy) 1.0', 'MCP': 'MCP',
-         'A2A': 'A2A', 'WebBotAuth': 'Web Bot Auth', 'ERC8004': 'ERC-8004', 'x401': 'x401', 'KYA-OS': 'KYA-OS'}
-GROUPS = [('Agent identity and access', ['WebBotAuth', 'TAP', 'KYA-OS', 'PAP', 'x401']),
+         'A2A': 'A2A', 'WebBotAuth': 'Web Bot Auth', 'ERC8004': 'ERC-8004', 'x401': 'x401', 'KYA-OS': 'KYA-OS', 'WAG': 'WAG (draft)'}
+GROUPS = [('Agent identity and access', ['WebBotAuth', 'TAP', 'KYA-OS', 'PAP', 'x401', 'WAG']),
           ('Agent transport', ['MCP', 'A2A']),
           ('Mandates and checkout', ['AP2', 'VI', 'UCP', 'ACP']),
           ('Payment rails', ['x402', 'MPP', 'ERC8004'])]
@@ -98,7 +98,7 @@ def notes_block(nums=None):
             f'<div style="column-count:2;column-gap:36px">{items}</div></div>')
 
 
-SRC = ('Source: Authrty analysis of primary specifications, 26 Nov 2026. In the wild: live pairs checked against vendor pages on 26 Nov 2026; '
+SRC = ('Source: Authrty analysis of primary specifications, 26 Nov 2026 (WAG added 9 Dec 2026). In the wild: live pairs checked against vendor pages on 26 Nov 2026; '
        'code = GitHub package manifests, 25 Nov 2026 (noisy, unfiltered). Per-pair evidence in research/agent-protocol-comparison/compatibility.json and compatibility.md.')
 
 
@@ -234,7 +234,7 @@ sizes = {}
 svg, w, h = triangle()
 body = f'<div style="display:flex;gap:40px;align-items:flex-start">{svg}<div style="padding-top:30px">{tri_legend()}</div></div>{notes_block()}'
 W = w + 40 + 420 + 100
-sub = ('Fourteen agent protocols, each pair once. The fill shows whether we found the pair used together; overlapping circles mean a specification describes how they combine; one circle means a spec only references the other. '
+sub = ('Fifteen agent protocols, each pair once. The fill shows whether we found the pair used together; overlapping circles mean a specification describes how they combine; one circle means a spec only references the other. '
        'In our review, only four pairs appear to run together in a generally available product, and three of those are also joined in a spec.')
 open(os.path.join(OUT, 'compatibility-matrix.html'), 'w').write(page('Which agent protocols appear to fit together?', sub, body, W, SRC))
 sizes['compatibility-matrix'] = [W, h]

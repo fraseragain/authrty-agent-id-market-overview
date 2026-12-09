@@ -1,6 +1,6 @@
 # Protocol compatibility
 
-Which of the 14 protocols appear to fit together, pair by pair, as at 26 Nov 2026. Chart: [charts/compatibility-matrix.png](charts/compatibility-matrix.png). Data: [compatibility.json](compatibility.json). Per-protocol evidence, with a spec section or line for every claim: [compatibility-profiles.json](compatibility-profiles.json).
+Which of the 15 protocols appear to fit together, pair by pair, as at 26 Nov 2026. WAG (Workload Authorization Grant, `draft-carleton-workload-authz-grant-02`) was added on 9 Dec 2026. Its only pair with any evidence is MCP: MCP's experimental Workload Identity Federation extension defines the join, and Anthropic announced Claude Managed Agents using WAG to reach MCP servers (private beta), with Datadog and PostHog supporting it in their MCP servers. That is vendor-reported, so the pair is marked announced, not live. Neither WAG nor any of the other 13 specs mentions the other. Chart: [charts/compatibility-matrix.png](charts/compatibility-matrix.png). Data: [compatibility.json](compatibility.json). Per-protocol evidence, with a spec section or line for every claim: [compatibility-profiles.json](compatibility-profiles.json).
 
 ## What the matrix shows
 
@@ -70,6 +70,7 @@ Payment wallet keys (secp256k1) meet those same ES256-only specs only through x4
 | PAP 1.0 | Session JWT ES256 (MUST); client assertions and delegations ES256 or PS384 | CIMD `jwks_uri`; delegated key in `cnf.jwk` | `client_id` URL; pairwise user ID |
 | x401 | None set; delegated to OpenID4VP and the DC API | Verifier `x5c` or resolvable `client_id` | Optional, no scheme |
 | MCP | No agent signing key in core; `private_key_jwt` is a MAY | OAuth metadata; CIMD JWKS (optional) | OAuth `client_id` |
+| WAG | No agent key: a bearer JWT signed by the platform's Workload Identity Provider; no algorithm mandated (example ES256) | Provider's JWK Set URL or `jwks_uri` (SHOULD), or keys entered at registration | Opaque `sub` under the provider's `iss` |
 | A2A | Agent Card JWS, `alg` unrestricted | `jku` (MAY) or trusted key store | Agent Card URL |
 | AP2 | Agent key is a `cnf` JWK, unrestricted (examples P-256); checkout JWT ECDSA, but contradicted elsewhere | `cnf` in the open mandate; issuer keys not specified | Not specified |
 | Verifiable Intent | ES256 at every layer (MUST) | Issuer JWKS by `kid`; `cnf.jwk` | L2 `aud` |
@@ -104,12 +105,12 @@ These are our reading of the spec text as at 26 Nov 2026. Specs are moving quick
 
 ## Counts
 
-Of the 91 pairs:
-- 16 have a defined join.
+Of the 105 pairs (91 before WAG was added):
+- 17 have a defined join, including WAG with MCP through MCP's experimental extension.
   - Only one is a core MUST: KYA-OS is itself an MCP extension.
   - The rest are optional extensions, transport bindings, or SHOULD or MAY text.
 - 18 more are mentioned without a join.
-- 57 are not mentioned by either spec.
+- 70 are not mentioned by either spec.
 
 ## Corrections to earlier notes
 
