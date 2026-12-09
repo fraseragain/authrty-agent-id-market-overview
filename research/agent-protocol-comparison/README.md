@@ -427,7 +427,7 @@ No single protocol is likely to cover all of this, and the protocols here do not
 # Charts
 
 Rendered by two scripts, which write HTML for headless Chrome to screenshot at 2x:
-- [charts/make-charts.py](charts/make-charts.py), from [scores.json](scores.json) and [adoption.json](adoption.json). From the `charts` folder, run `python3 make-charts.py ../scores.json <out-dir> ../scores.json ../adoption.json`.
+- [charts/make-charts.py](charts/make-charts.py), from [scores.json](scores.json) and [adoption.json](adoption.json). From the `charts` folder, run `python3 make-charts.py ../scores.json <out-dir> ../scores.json ../adoption.json`. The sizes it prints are the plot area only, not the page: set the screenshot height to the page's full height (`document.documentElement.scrollHeight`), or the legend and source lines are cut off.
 - [charts/compat-matrix.py](charts/compat-matrix.py), from [compatibility.json](compatibility.json). From the `charts` folder, run `python3 compat-matrix.py ../compatibility.json <out-dir>`.
 
 | Chart | Shows |
