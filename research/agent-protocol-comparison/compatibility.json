@@ -476,9 +476,9 @@
   {
    "a": "KYA-OS",
    "b": "MCP",
-   "level": "announced",
-   "basis": "Open-source MCP binding and demo; production use unconfirmed",
-   "source": "https://github.com/decentralized-identity/kya-os-mcp"
+   "level": "live",
+   "basis": "Vouched Know Your Agent (Govern) deploys MCP servers that speak KYA-OS; self-serve sign-up with a free tier (vendor pages checked 11 Dec 2026)",
+   "source": "https://kya.vouched.id/docs/govern ; https://www.vouched.id/know-your-agent"
   },
   {
    "a": "AP2",

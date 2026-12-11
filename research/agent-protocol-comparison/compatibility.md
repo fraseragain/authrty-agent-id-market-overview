@@ -29,7 +29,7 @@ A dark cell with overlapping circles is specified and seen in use. A pale cell w
 
 ### Live pairs
 
-These are the four pairs we found running together in a generally available product. There may be others we did not find:
+These are the five pairs we found running together in a generally available product. There may be others we did not find:
 
 | Pair | Where | Joined in a spec? | Source |
 |---|---|---|---|
@@ -37,6 +37,7 @@ These are the four pairs we found running together in a generally available prod
 | PAP + UCP | Poppy enabled for every Shopify merchant; every Shopify store supports UCP | Yes (PAP `ucp` extension) | [Sierra, 13 Nov 2026](https://sierra.ai/blog/releasing-poppy) |
 | x402 + MCP | AWS Bedrock AgentCore payments (GA): Coinbase Bazaar MCP server of x402 endpoints | Yes (x402 MCP transport) | [AWS, 18 Aug 2026](https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-agentcore-payments-ga/) |
 | x402 + MPP | AWS Bedrock AgentCore payments supports both | No (MPP mentions x402 only) | [AWS docs](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html) |
+| KYA-OS + MCP | Vouched Know Your Agent (Govern) deploys MCP servers that speak KYA-OS; self-serve sign-up with a free tier. Added and checked 11 Dec 2026 | Yes (KYA-OS is an MCP extension) | [Vouched docs](https://kya.vouched.id/docs/govern), [Know Your Agent](https://www.vouched.id/know-your-agent) |
 
 x402 + MPP is live yet marked as the same job: AWS offers the two side by side as alternatives, not as layers in one chain.
 
@@ -48,7 +49,6 @@ The earlier vendor survey (`evidence-vendor-stacks.md`) suggested more live pair
 - **PAP + Web Bot Auth.** Sierra's Poppy launch post does not mention Web Bot Auth. A reported Cloudflare Radar entry for Muse could not be loaded.
 - **ACP + MCP (OpenAI).** Embedded checkout is limited to select marketplaces. OpenAI moved Instant Checkout's focus to discovery in March 2026.
 - **x402 + ERC-8004.** The only link is an open x402 proposal (issue #931). The Base contracts page has no ERC-8004 content.
-- **KYA-OS + MCP.** The repository and a demo deployment exist. Vouched says it is not commercialising the technology, and no production use is confirmed.
 - **Visa Intelligent Commerce Connect (TAP, MPP, ACP, UCP).** Visa says it is "currently in pilot with select partners".
 
 The key-sharing test that an earlier version of the matrix showed is now in the next section.
@@ -122,6 +122,7 @@ Checking the spec text for this matrix found four overstatements in the notes. T
 
 KYA-OS cells changed on 11 Dec 2026, proposed by a Vouched contributor:
 - **KYA-OS + A2A** moved from mentioned to defined. `SPEC-ENTITY-CARD.md` 6.2 defines the Entity Card's projection into the A2A AgentCard as an AgentExtension, 6.5 covers resolving the card from it, and 14.2 gives the extension URI. The text was already there at 1.25.0. It applies to agents only, the Entity Card is an optional profile, and 14.2 says the registration venue is still open.
+- **KYA-OS + MCP** moved from announced to live, on the vendor pages listed under Live pairs. The matrix chart has not been re-rendered for either change.
 
 ## Not confirmed
 
