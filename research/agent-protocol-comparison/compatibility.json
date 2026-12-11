@@ -1,5 +1,5 @@
 {
- "_about": "Protocol-by-protocol compatibility, 26 Nov 2026. 'joins': is a combination defined in either spec. 'wild': is the pair seen together (live = generally available product, verified at the vendor's own page on 26 Nov 2026; announced = announced, documented, preview or pilot; code = both in one GitHub package manifest). 'alternatives': same-job pairs. 'keys': algorithms each spec allows for the agent or payer key (used in compatibility.md). Evidence: compatibility-profiles.json, evidence-vendor-stacks.md, evidence-code-cooccurrence.md. WAG added 9 Dec 2026: only its pair with MCP has any evidence; its other 13 pairs are neither mentioned in either spec nor seen together.",
+ "_about": "Protocol-by-protocol compatibility, 26 Nov 2026. 'joins': is a combination defined in either spec. 'wild': is the pair seen together (live = generally available product, verified at the vendor's own page on 26 Nov 2026, or on 11 Dec 2026 for KYA-OS + MCP; announced = announced, documented, preview or pilot; code = both in one GitHub package manifest). 'alternatives': same-job pairs. 'keys': algorithms each spec allows for the agent or payer key (used in compatibility.md). Evidence: compatibility-profiles.json, evidence-vendor-stacks.md, evidence-code-cooccurrence.md. WAG added 9 Dec 2026: only its pair with MCP has any evidence; its other 13 pairs are neither mentioned in either spec nor seen together.",
  "keys": {
   "MCP": {
    "core": null,
@@ -477,8 +477,8 @@
    "a": "KYA-OS",
    "b": "MCP",
    "level": "live",
-   "basis": "Vouched Know Your Agent (Govern) deploys MCP servers that speak KYA-OS; self-serve sign-up with a free tier (vendor pages checked 11 Dec 2026)",
-   "source": "https://kya.vouched.id/docs/govern ; https://www.vouched.id/know-your-agent"
+   "basis": "Vouched Know Your Agent (Govern) deploys MCP servers that speak KYA-OS; self-serve sign-up, and the free plan includes Govern (vendor pages checked 11 Dec 2026)",
+   "source": "https://kya.vouched.id/docs/govern ; https://kya.vouched.id/docs/govern/deployment ; https://www.vouched.id/pricing#kya ; https://www.vouched.id/know-your-agent"
   },
   {
    "a": "AP2",

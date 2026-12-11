@@ -182,7 +182,7 @@
         "entity_card_proof": "allow-list of exactly EdDSA and ES256 (SPEC-ENTITY-CARD.md L518, L575-578)",
         "cimd_projection": "non-Ed25519 DID methods skipped from jwks_uri (SPEC-ENTITY-CARD.md L439)"
       },
-      "key_discovery": ["did:key (local derivation) and did:web MUST be supported; did:cheqd optional (SPEC.md §4.1, §4.4.1); did:webvh optional since 1.28.0 (SPEC-ENTITY-CARD.md §5.5)", "/.well-known endpoint (SPEC.md §10)", "CIMD jwks_uri as projection of DID authentication keys (SPEC-ENTITY-CARD.md §7.2)"],
+      "key_discovery": ["did:key (local derivation) and did:web MUST be supported; did:cheqd optional (SPEC.md §4.1, §4.4.1); did:webvh added in 1.28.0 (SPEC-ENTITY-CARD.md §5.5; SPEC.md's status table calls it an optional extension, its §4.1 table lists it as supported)", "/.well-known endpoint (SPEC.md §10)", "CIMD jwks_uri as projection of DID authentication keys (SPEC-ENTITY-CARD.md §7.2)"],
       "key_id": "DID URL (kid e.g. did:web:...#key-1); cnf.jkt = RFC 7638 thumbprint (SPEC-ENTITY-CARD.md §8.6)",
       "agent_identifier": "DID (did:key / did:web); CIMD client_id equals did:web in HTTPS form (SPEC-ENTITY-CARD.md §7.1)",
       "principal_identifier": "root issuer / Responsible Party DID",

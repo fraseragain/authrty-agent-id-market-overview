@@ -7,7 +7,7 @@ Which of the 15 protocols appear to fit together, pair by pair, as at 26 Nov 202
 The matrix is one triangle, so each pair appears once.
 
 **Fill: is the pair seen together in the wild?** One scale, light to dark:
-- **Live:** we found a generally available product that appears to run both in one flow. Each live cell was checked at the vendor's own page on 26 Nov 2026.
+- **Live:** we found a generally available product that appears to run both in one flow. Each live cell was checked at the vendor's own page on 26 Nov 2026, except KYA-OS + MCP, added and checked on 11 Dec 2026.
 - **Announced:** announced, documented, preview or pilot; we could not confirm general availability.
 - **Code only:** both appear in the same package manifest on GitHub (`evidence-code-cooccurrence.md`, 25 Nov 2026). This is unfiltered and noisy: one file is enough.
 - **Not seen:** blank; none found in our search.
@@ -37,7 +37,7 @@ These are the five pairs we found running together in a generally available prod
 | PAP + UCP | Poppy enabled for every Shopify merchant; every Shopify store supports UCP | Yes (PAP `ucp` extension) | [Sierra, 13 Nov 2026](https://sierra.ai/blog/releasing-poppy) |
 | x402 + MCP | AWS Bedrock AgentCore payments (GA): Coinbase Bazaar MCP server of x402 endpoints | Yes (x402 MCP transport) | [AWS, 18 Aug 2026](https://aws.amazon.com/about-aws/whats-new/2026/08/bedrock-agentcore-payments-ga/) |
 | x402 + MPP | AWS Bedrock AgentCore payments supports both | No (MPP mentions x402 only) | [AWS docs](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html) |
-| KYA-OS + MCP | Vouched Know Your Agent (Govern) deploys MCP servers that speak KYA-OS; self-serve sign-up with a free tier. Added and checked 11 Dec 2026 | Yes (KYA-OS is an MCP extension) | [Vouched docs](https://kya.vouched.id/docs/govern), [Know Your Agent](https://www.vouched.id/know-your-agent) |
+| KYA-OS + MCP | Vouched Know Your Agent (Govern) deploys MCP servers that speak KYA-OS; self-serve sign-up, and the free plan includes Govern. Added and checked 11 Dec 2026 | Yes (KYA-OS is an MCP extension) | [Govern docs](https://kya.vouched.id/docs/govern), [deployment](https://kya.vouched.id/docs/govern/deployment), [pricing](https://www.vouched.id/pricing#kya), [Know Your Agent](https://www.vouched.id/know-your-agent) |
 
 x402 + MPP is live yet marked as the same job: AWS offers the two side by side as alternatives, not as layers in one chain.
 
@@ -121,7 +121,7 @@ Checking the spec text for this matrix found four overstatements in the notes. T
 - **Visa TAP algorithms.** TAP mandates no algorithm. The earlier "Ed25519 or PS256" came from examples, and the sample code's RSA option is rsa-pss-sha256, not PS256 (`scores-group-3.md`).
 
 KYA-OS cells changed on 11 Dec 2026, proposed by a Vouched contributor:
-- **KYA-OS + A2A** moved from mentioned to defined. `SPEC-ENTITY-CARD.md` 6.2 defines the Entity Card's projection into the A2A AgentCard as an AgentExtension, 6.5 covers resolving the card from it, and 14.2 gives the extension URI. The text was already there at 1.25.0. It applies to agents only, the Entity Card is an optional profile, and 14.2 says the registration venue is still open.
+- **KYA-OS + A2A** moved from mentioned to defined. `SPEC-ENTITY-CARD.md` 6.2 defines the Entity Card's projection into the A2A AgentCard as an AgentExtension, 6.5 covers resolving the card from it, and 14.2 gives the extension URI. The text was already there at 1.25.0. It applies to agents only, the Entity Card is an optional profile, and 14.2 says the registration venue is still open. Section 15.6 lists the A2A projection as shipped in the reference implementation, not as one of the two ratified primitives.
 - **KYA-OS + MCP** moved from announced to live, on the vendor pages listed under Live pairs. The matrix chart has not been re-rendered for either change.
 
 ## Not confirmed
