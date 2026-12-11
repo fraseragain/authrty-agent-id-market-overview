@@ -78,6 +78,15 @@ Totals for KYA-OS:
 
 Unsure criteria: I2, A4, Z3, C4.
 
+### KYA-OS: changes since this read (11 Dec 2026, not re-scored)
+
+Proposed by a Vouched contributor. KYA-OS 1.28.0 (9 Dec 2026) changes some of the text cited above. None of it changes a score under this rubric, because each item sits in an optional profile:
+
+- **I3, I4.** KYC and KYB now ride a `KYCCredential` (about a person, with level `IAL1`, `IAL2` or `IAL3`, NIST SP 800-63A) and a `KYBCredential` (about an organisation), in place of `IdentityVerificationCredential` with basic, enhanced or loa3 (SPEC.md 6.10; SPEC-ENTITY-CARD.md 4.1.2, 10.4). Still optional, and still a fact and a level with no raw PII.
+- **A2.** `did:webvh` is an optional DID method (SPEC-ENTITY-CARD.md 5.5).
+- **C1, C2.** A response proof can name the request proof it answers by digest, `requestProofDigest` (SPEC.md 7.8; SPEC-ENTITY-CARD.md 8.9).
+- **Version.** The latest release is 1.28.0. The wire spec stays at 1.0.0.
+
 # Task B: untracked protocols (identified, not scored)
 
 Searches used the web search tool, then `gh api` and `curl` against the primary pages. Sections cite only text I read at the primary source.
