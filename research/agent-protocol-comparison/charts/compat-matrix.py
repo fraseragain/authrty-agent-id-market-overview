@@ -235,7 +235,7 @@ svg, w, h = triangle()
 body = f'<div style="display:flex;gap:40px;align-items:flex-start">{svg}<div style="padding-top:30px">{tri_legend()}</div></div>{notes_block()}'
 W = w + 40 + 420 + 100
 sub = ('Fifteen agent protocols, each pair once. The fill shows whether we found the pair used together; overlapping circles mean a specification describes how they combine; one circle means a spec only references the other. '
-       'In our review, only four pairs appear to run together in a generally available product, and three of those are also joined in a spec.')
+       'In our review, only five pairs appear to run together in a generally available product, and four of those are also joined in a spec.')
 open(os.path.join(OUT, 'compatibility-matrix.html'), 'w').write(page('Which agent protocols appear to fit together?', sub, body, W, SRC))
 sizes['compatibility-matrix'] = [W, h]
 
