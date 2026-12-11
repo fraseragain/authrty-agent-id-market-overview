@@ -239,9 +239,9 @@
   {
    "a": "KYA-OS",
    "b": "A2A",
-   "level": "mentioned",
-   "basis": "Gap analysis only",
-   "cite": "KYA-OS SPEC-ENTITY-CARD.md intro"
+   "level": "defined",
+   "basis": "Entity Card is projected into the A2A AgentCard as an AgentExtension (normative section of an optional profile; agents only)",
+   "cite": "KYA-OS SPEC-ENTITY-CARD.md 6.2, 6.5, 14.2"
   },
   {
    "a": "x401",

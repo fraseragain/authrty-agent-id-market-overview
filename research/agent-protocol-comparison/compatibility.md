@@ -106,10 +106,10 @@ These are our reading of the spec text as at 26 Nov 2026. Specs are moving quick
 ## Counts
 
 Of the 105 pairs (91 before WAG was added):
-- 17 have a defined join, including WAG with MCP through MCP's experimental extension.
+- 18 have a defined join, including WAG with MCP through MCP's experimental extension.
   - Only one is a core MUST: KYA-OS is itself an MCP extension.
   - The rest are optional extensions, transport bindings, or SHOULD or MAY text.
-- 18 more are mentioned without a join.
+- 17 more are mentioned without a join.
 - 70 are not mentioned by either spec.
 
 ## Corrections to earlier notes
@@ -119,6 +119,9 @@ Checking the spec text for this matrix found four overstatements in the notes. T
 - **KYA-OS keys.** KYA-OS is Ed25519 only in core. Its Entity Card proof also allows ES256.
 - **Web Bot Auth algorithm.** Web Bot Auth sets no mandatory algorithm. Ed25519 is a deployment convention (`stacks-new-combinations.md`).
 - **Visa TAP algorithms.** TAP mandates no algorithm. The earlier "Ed25519 or PS256" came from examples, and the sample code's RSA option is rsa-pss-sha256, not PS256 (`scores-group-3.md`).
+
+KYA-OS cells changed on 11 Dec 2026, proposed by a Vouched contributor:
+- **KYA-OS + A2A** moved from mentioned to defined. `SPEC-ENTITY-CARD.md` 6.2 defines the Entity Card's projection into the A2A AgentCard as an AgentExtension, 6.5 covers resolving the card from it, and 14.2 gives the extension URI. The text was already there at 1.25.0. It applies to agents only, the Entity Card is an optional profile, and 14.2 says the registration venue is still open.
 
 ## Not confirmed
 
