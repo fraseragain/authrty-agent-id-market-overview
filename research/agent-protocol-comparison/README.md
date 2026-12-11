@@ -392,7 +392,7 @@ The code counts are estimates. GitHub code search matches loosely; "x402" matche
 - **Vendor and open-source stacks differ.** UCP, ACP and the card-network stacks run inside closed platforms, so they barely appear in code. Open source is dominated by MCP, A2A and the crypto payment rail (x402, MPP, ERC-8004).
 - **x402 + MCP is the one stack strong on both measures.** It does not complete the chain because nothing ties the wallet that pays to the MCP caller who asked. It scores 0 out of 20 at 8 for payments and 0 at 7 beyond payments. The same gap applies to x402 + MPP + MCP.
 - **MCP + A2A has no delegation across the hop.** It is the most common combination in code. A2A has no grant artefact, and the MCP token is issued to the A2A server agent, not derived from the original caller.
-- **Identity layers are rarely shipped in common stacks.** KYA-OS, x401, ANS and Verifiable Intent are not combined with anything at scale. The only live vendor pairing found is Skyfire's KYA with Akamai. This matches the chain results: who is behind the agent is the weakest part in practice as well as on paper.
+- **Identity layers are rarely shipped in common stacks.** KYA-OS, x401, ANS and Verifiable Intent are not combined with anything at scale. The only live vendor pairing found is Skyfire's KYA with Akamai. This matches the chain results: who is behind the agent is the weakest part in practice as well as on paper. (KYA-OS + MCP was added to the live pairs in [compatibility.md](compatibility.md) on 11 Dec 2026, after this survey.)
 
 ## PAP and Web Bot Auth as deployed
 

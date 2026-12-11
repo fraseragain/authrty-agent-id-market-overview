@@ -98,7 +98,7 @@ def notes_block(nums=None):
             f'<div style="column-count:2;column-gap:36px">{items}</div></div>')
 
 
-SRC = ('Source: Authrty analysis of primary specifications, 26 Nov 2026 (WAG added 9 Dec 2026). In the wild: live pairs checked against vendor pages on 26 Nov 2026; '
+SRC = ('Source: Authrty analysis of primary specifications, 26 Nov 2026 (WAG added 9 Dec 2026). In the wild: live pairs checked against vendor pages on 26 Nov 2026 (KYA-OS + MCP on 11 Dec 2026); '
        'code = GitHub package manifests, 25 Nov 2026 (noisy, unfiltered). Per-pair evidence in research/agent-protocol-comparison/compatibility.json and compatibility.md.')
 
 
@@ -167,7 +167,7 @@ def tri_legend():
     def cell(fill, inner=''):
         return f'<svg width="34" height="34" style="flex:none"><rect x="0.5" y="0.5" width="33" height="33" rx="4" fill="{fill}"/>{inner}</svg>'
     fill_rows = ''.join(row(cell(WILD[k][0]), t) for k, t in [
-        ('live', '<b style="color:#0D1421">Live</b>: we found a generally available product that appears to run both in one flow (vendor pages, 26 Nov)'),
+        ('live', '<b style="color:#0D1421">Live</b>: we found a generally available product that appears to run both in one flow (vendor pages, 26 Nov; KYA-OS + MCP, 11 Dec)'),
         ('announced', '<b style="color:#0D1421">Announced</b>: documented, preview or pilot; we could not confirm general availability'),
         ('code', '<b style="color:#0D1421">Code only</b>: both appear in at least one package file on GitHub'),
         ('none', '<b style="color:#0D1421">Not seen</b>: none found in our search')])
@@ -235,7 +235,7 @@ svg, w, h = triangle()
 body = f'<div style="display:flex;gap:40px;align-items:flex-start">{svg}<div style="padding-top:30px">{tri_legend()}</div></div>{notes_block()}'
 W = w + 40 + 420 + 100
 sub = ('Fifteen agent protocols, each pair once. The fill shows whether we found the pair used together; overlapping circles mean a specification describes how they combine; one circle means a spec only references the other. '
-       'In our review, only four pairs appear to run together in a generally available product, and three of those are also joined in a spec.')
+       'In our review, only five pairs appear to run together in a generally available product, and four of those are also joined in a spec.')
 open(os.path.join(OUT, 'compatibility-matrix.html'), 'w').write(page('Which agent protocols appear to fit together?', sub, body, W, SRC))
 sizes['compatibility-matrix'] = [W, h]
 

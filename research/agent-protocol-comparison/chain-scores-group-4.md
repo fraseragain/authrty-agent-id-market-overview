@@ -72,6 +72,16 @@ Total: **11 / 20** (1+1+1+2+1+2+1+0+1+1).
 | I2' Operator identifiable | 0.5 | No operator role; the agent `did:web` host or the Responsible Party organisation DID is a domain-level identifier, with optional KYB. | ENTITY-CARD §2.3, §5.2, §10.4; SPEC §4.1 |
 | A2' Key accountable and checkable over time | 0.5 | Binding half is met: the Responsible Party signs a credential naming the agent key, and the verifier joins it to the proof key. The after-the-fact half is only partly met: status lists give current state, `did:web` old keys are SHOULD-retained, and key-validity-at-signing-time checking sits in the optional audit verifier and concerns recorder, observer and server keys more than the agent key. | SPEC §6.2, §6.6, §11.5; ENTITY-CARD §10.2; AUDITABILITY "Replay bundles", "Artifacts whose key has ended" |
 
+## KYA-OS: changes since this read (11 Dec 2026, not re-scored)
+
+Proposed by a Vouched contributor. KYA-OS 1.28.0 (9 Dec 2026) changes some of the text cited above. No link score changes under this rubric, for the reason given on each line, and L8 is untouched:
+
+- **L1, L2 (P2, P3, O2, O3).** The KYC/KYB credential types are now `KYCCredential` (`IAL1` to `IAL3`) and `KYBCredential`. An attestation's issuer is trusted only when the relying party's own requirement names it, and a verifier MUST NOT fall back to the allowlist or to any default (SPEC-ENTITY-CARD.md 4.1.2, 9.5, 10.4). So "default `did:web:example.com`" no longer applies to attestations. No trust framework is named, so P3 and O3 stay partial.
+- **L3 (K2) and A2'.** For a `did:webvh` subject, a verifier MAY check evidence against the log entry in force when it was signed (SPEC-ENTITY-CARD.md 5.5; 1.4). That is a MAY, on a method SPEC.md's status table calls an optional extension (the 4.1 table of supported methods now lists it as well), so K2 stays partial.
+- **L10 (C2).** The response proof can name the request proof it answers by digest, `requestProofDigest` (SPEC.md 7.8; SPEC-ENTITY-CARD.md 8.9). The identity credential still links to the grant by DID equality, so C2 stays partial.
+- **L9.** Unchanged. Section 9.5 no longer names a default issuer: the allowlist is the verifier's own configuration (SPEC-ENTITY-CARD.md 9.5).
+- **L8.** Unchanged: no dispute, refund or liability path.
+
 ---
 
 # Unsure cells
